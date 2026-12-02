@@ -138,6 +138,15 @@ export class WasmSceneRenderer {
      */
     render_frame_to_canvas(frame: number, canvas: HTMLCanvasElement): Promise<void>;
     /**
+     * Replace an external ModelAsset's GLB without recreating the renderer.
+     *
+     * `name` is the exact ModelAsset `src`, not its id. Container/JSON validation
+     * happens before mutation; full geometry validation remains in the ordinary
+     * loader and can report an error on the next render. Shared model caches
+     * are invalidated, while the GPU device and shader pipelines are retained.
+     */
+    replace_model_asset(name: string, bytes: Uint8Array): void;
+    /**
      * Update one authored Action channel without reconstructing the renderer.
      *
      * The source editor remains authoritative: hosts use this method while a
@@ -157,6 +166,12 @@ export class WasmSceneRenderer {
      * keeps the persistent renderer and its vector/GPU caches alive.
      */
     set_group_attr(group_id: string, attr: string, value: string): boolean;
+    /**
+     * Change preview output dimensions without rebuilding the renderer.
+     * Logical scene coordinates are unchanged; hosts commit export sizing in
+     * their authored DSL independently from this in-memory preview override.
+     */
+    set_render_size(width: number, height: number): void;
     /**
      * Render a sampled range and return a machine-readable shot validation
      * report. Optional editor/physics observations use the same JSON shape as
@@ -263,6 +278,11 @@ export function motionloom_dsl_schema_json(): string;
 export function motionloom_editable_actions_json(script: string): string;
 
 /**
+ * Inspect the exact semantic morph offsets used by a Model at one frame.
+ */
+export function motionloom_evaluate_model_facial_json(script: string, model_id: string, frame: number): string;
+
+/**
  * Format DSL with the native formatter; source edits use UTF-16 editor offsets.
  */
 export function motionloom_format_dsl(script: string): string;
@@ -278,6 +298,11 @@ export function motionloom_inspect_animation_targets(script: string): string;
 export function motionloom_inspect_control_cage_json(script: string, asset_id: string): string;
 
 export function motionloom_inspect_glb_environment_json(asset_label: string, bytes: Uint8Array): string;
+
+/**
+ * Return structured AnimationTarget binding diagnostics for one graph script.
+ */
+export function motionloom_inspect_glb_facial_json(asset_label: string, bytes: Uint8Array): string;
 
 /**
  * Detect declared/known humanoid rigs and propose a compatible profile.
@@ -414,10 +439,12 @@ export interface InitOutput {
     readonly motionloom_document_type: (a: number, b: number) => [number, number];
     readonly motionloom_dsl_schema_json: () => [number, number];
     readonly motionloom_editable_actions_json: (a: number, b: number) => [number, number, number, number];
+    readonly motionloom_evaluate_model_facial_json: (a: number, b: number, c: number, d: number, e: number) => [number, number, number, number];
     readonly motionloom_format_dsl: (a: number, b: number) => [number, number, number, number];
     readonly motionloom_inspect_animation_targets: (a: number, b: number) => [number, number, number, number];
     readonly motionloom_inspect_control_cage_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly motionloom_inspect_glb_environment_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+    readonly motionloom_inspect_glb_facial_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly motionloom_inspect_glb_humanoid_profile_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly motionloom_inspect_glb_skeleton_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly motionloom_mesh_edit_snapshot_json: (a: number, b: number, c: number, d: number, e: number) => any;
@@ -461,9 +488,11 @@ export interface InitOutput {
     readonly wasmscenerenderer_new: (a: number, b: number, c: number, d: number) => [number, number, number];
     readonly wasmscenerenderer_render_frame: (a: number, b: number) => any;
     readonly wasmscenerenderer_render_frame_to_canvas: (a: number, b: number, c: any) => any;
+    readonly wasmscenerenderer_replace_model_asset: (a: number, b: number, c: number, d: number, e: number) => [number, number];
     readonly wasmscenerenderer_set_action_pose_channel: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number) => [number, number, number];
     readonly wasmscenerenderer_set_camera3d_pose: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number];
     readonly wasmscenerenderer_set_group_attr: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number];
+    readonly wasmscenerenderer_set_render_size: (a: number, b: number, c: number) => [number, number];
     readonly wasmscenerenderer_total_frames: (a: number) => number;
     readonly wasmscenerenderer_validate_shots_json: (a: number, b: number, c: number, d: number, e: number) => any;
     readonly wasmworldrenderer_add_asset: (a: number, b: number, c: number, d: number, e: number) => void;

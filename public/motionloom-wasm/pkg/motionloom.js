@@ -445,6 +445,26 @@ export class WasmSceneRenderer {
         return ret;
     }
     /**
+     * Replace an external ModelAsset's GLB without recreating the renderer.
+     *
+     * `name` is the exact ModelAsset `src`, not its id. Container/JSON validation
+     * happens before mutation; full geometry validation remains in the ordinary
+     * loader and can report an error on the next render. Shared model caches
+     * are invalidated, while the GPU device and shader pipelines are retained.
+     * @param {string} name
+     * @param {Uint8Array} bytes
+     */
+    replace_model_asset(name, bytes) {
+        const ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passArray8ToWasm0(bytes, wasm.__wbindgen_malloc);
+        const len1 = WASM_VECTOR_LEN;
+        const ret = wasm.wasmscenerenderer_replace_model_asset(this.__wbg_ptr, ptr0, len0, ptr1, len1);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
      * Update one authored Action channel without reconstructing the renderer.
      *
      * The source editor remains authoritative: hosts use this method while a
@@ -515,6 +535,19 @@ export class WasmSceneRenderer {
             throw takeFromExternrefTable0(ret[1]);
         }
         return ret[0] !== 0;
+    }
+    /**
+     * Change preview output dimensions without rebuilding the renderer.
+     * Logical scene coordinates are unchanged; hosts commit export sizing in
+     * their authored DSL independently from this in-memory preview override.
+     * @param {number} width
+     * @param {number} height
+     */
+    set_render_size(width, height) {
+        const ret = wasm.wasmscenerenderer_set_render_size(this.__wbg_ptr, width, height);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
     }
     /**
      * Total number of frames for the graph's duration and fps.
@@ -1073,6 +1106,36 @@ export function motionloom_editable_actions_json(script) {
 }
 
 /**
+ * Inspect the exact semantic morph offsets used by a Model at one frame.
+ * @param {string} script
+ * @param {string} model_id
+ * @param {number} frame
+ * @returns {string}
+ */
+export function motionloom_evaluate_model_facial_json(script, model_id, frame) {
+    let deferred4_0;
+    let deferred4_1;
+    try {
+        const ptr0 = passStringToWasm0(script, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passStringToWasm0(model_id, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len1 = WASM_VECTOR_LEN;
+        const ret = wasm.motionloom_evaluate_model_facial_json(ptr0, len0, ptr1, len1, frame);
+        var ptr3 = ret[0];
+        var len3 = ret[1];
+        if (ret[3]) {
+            ptr3 = 0; len3 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred4_0 = ptr3;
+        deferred4_1 = len3;
+        return getStringFromWasm0(ptr3, len3);
+    } finally {
+        wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
+    }
+}
+
+/**
  * Format DSL with the native formatter; source edits use UTF-16 editor offsets.
  * @param {string} script
  * @returns {string}
@@ -1167,6 +1230,35 @@ export function motionloom_inspect_glb_environment_json(asset_label, bytes) {
         const ptr1 = passArray8ToWasm0(bytes, wasm.__wbindgen_malloc);
         const len1 = WASM_VECTOR_LEN;
         const ret = wasm.motionloom_inspect_glb_environment_json(ptr0, len0, ptr1, len1);
+        var ptr3 = ret[0];
+        var len3 = ret[1];
+        if (ret[3]) {
+            ptr3 = 0; len3 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred4_0 = ptr3;
+        deferred4_1 = len3;
+        return getStringFromWasm0(ptr3, len3);
+    } finally {
+        wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
+    }
+}
+
+/**
+ * Return structured AnimationTarget binding diagnostics for one graph script.
+ * @param {string} asset_label
+ * @param {Uint8Array} bytes
+ * @returns {string}
+ */
+export function motionloom_inspect_glb_facial_json(asset_label, bytes) {
+    let deferred4_0;
+    let deferred4_1;
+    try {
+        const ptr0 = passStringToWasm0(asset_label, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passArray8ToWasm0(bytes, wasm.__wbindgen_malloc);
+        const len1 = WASM_VECTOR_LEN;
+        const ret = wasm.motionloom_inspect_glb_facial_json(ptr0, len0, ptr1, len1);
         var ptr3 = ret[0];
         var len3 = ret[1];
         if (ret[3]) {
@@ -1728,6 +1820,10 @@ function __wbg_get_imports() {
         },
         __wbg_finish_7dc4e63765afdf59: function(arg0, arg1) {
             const ret = arg0.finish(arg1);
+            return ret;
+        },
+        __wbg_getBindGroupLayout_fb186c0bc70f2618: function(arg0, arg1) {
+            const ret = arg0.getBindGroupLayout(arg1 >>> 0);
             return ret;
         },
         __wbg_getContext_486aab500e1c34c9: function() { return handleError(function (arg0, arg1, arg2) {
@@ -2645,12 +2741,12 @@ function __wbg_get_imports() {
             arg0.writeTexture(arg1, arg2, arg3, arg4);
         }, arguments); },
         __wbindgen_cast_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 2185, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 2896, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen__convert__closures_____invoke__h100218397ed57b8d);
             return ret;
         },
         __wbindgen_cast_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 2218, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 2926, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen__convert__closures_____invoke__h4a86affae3b4729f);
             return ret;
         },

@@ -96,7 +96,7 @@ test('asset failures report the resolved URL and source remedy', async () => {
 
 test('nested ActionLibrary dependencies use the library directory', async () => {
   const {context} = setup();
-  context.setGraphAssetSource('showcase/s-000105/main.motionloom');
+  context.setGraphAssetSource('showcase/s-000102/main.motionloom');
   const libraryUrl = `${context.exampleRawRoot}/actions/shared/main.motionloom`;
   const urls = [];
   context.fetch = async url => {

@@ -2931,10 +2931,15 @@ const motionLoomWasmVersion = createHash('sha256')
         const deltaSeconds = Math.max(0, (nowMs - previewPlayback.lastTickMs) / 1000);
         previewPlayback.lastTickMs = nowMs;
         if (previewPlayback.playing) {
+          const previousFrame = Math.floor(previewPlayback.frameFloat);
           previewPlayback.frameFloat = previewAudio
             ? previewAudio.time(previewPlayback.totalFrames / previewPlayback.fps) * previewPlayback.fps
             : (previewPlayback.frameFloat + deltaSeconds * previewPlayback.fps) % previewPlayback.totalFrames;
-          previewPlayback.needsRender = true;
+          // Browser refresh can run faster than the authored frame rate. Keep
+          // explicit edit/seek invalidation, but do not submit duplicate frames.
+          if (Math.floor(previewPlayback.frameFloat) !== previousFrame) {
+            previewPlayback.needsRender = true;
+          }
         }
         return Math.min(previewPlayback.totalFrames - 1, Math.max(0, Math.floor(previewPlayback.frameFloat)));
       }

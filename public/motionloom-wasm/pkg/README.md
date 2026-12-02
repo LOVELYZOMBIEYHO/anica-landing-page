@@ -11,7 +11,7 @@ The MotionLoom DSL is the source of truth for playback.
 [Read the docs](https://github.com/LOVELYZOMBIEYHO/motionloom/blob/main/docs/README.md)
 
 <!-- Draft media slot: add a thumbnail linking to a 20–40 second demo reel.
-Show 2D typography, S99 procedural architecture and S105 mesh-only rig binding.
+Show 2D typography, S99 procedural architecture and S110 mesh-only rig binding.
 Publish the selected showcase assets before adding their public media links. -->
 
 ## What you can build
@@ -20,6 +20,7 @@ Publish the selected showcase assets before adding their public media links. -->
 | --- | --- |
 | Motion graphics | Animated text, vector shapes, masks, layers and GPU effects |
 | 3D scenes | Generated geometry, imported GLB/glTF, materials, lighting and camera cuts |
+| Facial animation | Opt-in GLB morphs, named channels, expressions and speech-pose presets ([guide](docs/FACIAL_ANIMATION.md)) |
 | Character authoring | Editable templates, semantic mesh edits, reference fitting and attachments |
 | Humanoid animation | 65-node skeleton generation, reviewed skin weights, reusable Actions and rig diagnostics |
 | Rendering | Native wgpu preview, browser WebGPU, image sequences and video export |
@@ -196,6 +197,9 @@ The optional `weaver` feature enables the native offline renderer.
 MotionLoom is under active development. Public API layers and stability policy
 are described in the API guide. Focused issues and contributions are welcome;
 include a minimal `.motionloom` reproduction and your native or browser target.
+
+The native GPU renderer supports [3D liquid simulation](docs/FLUID_SIMULATION.md)
+with authored volumes, emitters, rigid colliders, and reflective water surfaces.
 
 ## License
 
